@@ -10,7 +10,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -30,7 +30,6 @@ img { max-width: 100%; display: block; }
 
 /* ===== Top bar navigation ===== */
 .sidebar {
-  position: sticky; top: 0; z-index: 10;
   background: var(--panel); border-bottom: 1px solid var(--line);
   padding: 12px clamp(20px, 4vw, 48px);
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
@@ -172,7 +171,7 @@ footer { color: var(--muted); font-size: .85rem; }
 /* ===== Big homepage video ===== */
 .showreel.hero {
   /* as big as fits on screen while staying 16:9, so nothing gets cropped */
-  width: min(calc(100vw - 32px), calc((100vh - 96px) * 16 / 9));
+  width: min(1280px, calc(100vw - 32px), calc((100vh - 96px) * 16 / 9)); /* never bigger than the video's real size */
   max-height: none; margin: 16px auto 24px; background: #000;
 }
 .showreel.hero video { object-fit: contain; }
