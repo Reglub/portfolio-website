@@ -7,11 +7,10 @@
   --muted: #A9B4CC;     /* secondary text */
   --coin: #FFC857;      /* main accent */
   --sky: #5BC0EB;       /* tag colour */
-  --sidebar: 260px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -29,26 +28,27 @@ a { color: var(--coin); }
 a:focus-visible, .tile:focus-visible { outline: 3px solid var(--coin); outline-offset: 3px; }
 img { max-width: 100%; display: block; }
 
-/* ===== Sidebar navigation ===== */
+/* ===== Top bar navigation ===== */
 .sidebar {
-  position: fixed; inset: 0 auto 0 0; width: var(--sidebar);
-  background: var(--panel); border-right: 1px solid var(--line);
-  padding: 40px 28px; display: flex; flex-direction: column; gap: 32px;
+  position: sticky; top: 0; z-index: 10;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 12px clamp(20px, 4vw, 48px);
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
 }
 .brand { text-decoration: none; color: var(--text); }
-.brand h1 { font-size: 2rem; font-weight: 800; }
-.brand p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
-.nav { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.brand h1 { font-size: 1.4rem; font-weight: 800; white-space: nowrap; }
+.brand p { display: none; }
+.nav { list-style: none; display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; }
 .nav a {
-  display: block; padding: 8px 12px; border-radius: 6px;
-  color: var(--text); text-decoration: none; font-weight: 700;
+  display: block; padding: 6px 12px; border-radius: 6px;
+  color: var(--text); text-decoration: none; font-weight: 700; white-space: nowrap;
 }
 .nav a:hover { background: var(--line); }
 .nav .resume { color: var(--coin); }
-.sidebar .socials { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; font-size: .9rem; }
+.sidebar .socials { display: flex; gap: 14px; font-size: .9rem; }
 
 /* ===== Main content ===== */
-main { margin-left: var(--sidebar); padding: 48px clamp(20px, 5vw, 72px) 40px; max-width: 1200px; }
+main { padding: 48px clamp(20px, 5vw, 72px) 40px; max-width: 1200px; margin: 0 auto; }
 section { margin-bottom: 96px; }
 .section-head { margin-bottom: 28px; }
 .section-head h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; }
@@ -169,19 +169,26 @@ footer { color: var(--muted); font-size: .85rem; }
 .btn:hover { border-color: var(--coin); }
 .next-project { border-top: 1px solid var(--line); padding-top: 28px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+/* ===== Big homepage video ===== */
+.showreel.hero {
+  /* as big as fits on screen while staying 16:9, so nothing gets cropped */
+  width: min(calc(100vw - 32px), calc((100vh - 96px) * 16 / 9));
+  max-height: none; margin: 16px auto 24px; background: #000;
+}
+.showreel.hero video { object-fit: contain; }
+.sound-btn {
+  position: absolute; right: 16px; top: 16px; z-index: 2;
+  background: var(--coin); color: var(--bg); border: 0; border-radius: 6px;
+  padding: 8px 14px; font: 700 .95rem "Atkinson Hyperlegible", system-ui, sans-serif; cursor: pointer;
+}
+.sound-btn[hidden] { display: none; }
+
 /* ===== Phones and small screens ===== */
-@media (max-width: 900px) {
-  .sidebar {
-    position: sticky; top: 0; inset: auto; width: 100%; z-index: 10;
-    flex-direction: row; align-items: center; gap: 16px; padding: 12px 20px;
-    border-right: none; border-bottom: 1px solid var(--line); overflow-x: auto;
-  }
-  .brand h1 { font-size: 1.3rem; white-space: nowrap; }
-  .brand p, .sidebar .socials { display: none; }
-  .nav { flex-direction: row; gap: 2px; }
-  .nav a { white-space: nowrap; padding: 6px 10px; font-size: .9rem; }
-  main { margin-left: 0; padding-top: 28px; }
-  html { scroll-padding-top: 72px; }
+@media (max-width: 700px) {
+  .sidebar { gap: 8px 16px; }
+  .sidebar .socials { display: none; }
+  .nav { margin-left: 0; }
+  .nav a { padding: 6px 10px; font-size: .9rem; }
   .about { grid-template-columns: 1fr; }
   .portrait { width: 160px; }
   .showreel { margin-bottom: 48px; }

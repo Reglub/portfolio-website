@@ -30,20 +30,14 @@
   </div>
 </aside>
 
+<!-- ===================== VIDEO ===================== -->
+<div class="showreel hero">
+  <video id="reel" src="videos/showreel.mp4" poster="images/showreel-poster.jpg"
+         autoplay loop playsinline controls></video>
+  <button class="sound-btn" id="soundBtn" hidden>🔊 Click for sound</button>
+</div>
+
 <main>
-
-  <!-- ===================== VIDEO ===================== -->
-  <div class="showreel">
-    <!-- Option A: your own video file (plays automatically, muted, on a loop) -->
-    <video src="videos/showreel.mp4" poster="images/showreel-poster.jpg"
-           autoplay muted loop playsinline controls></video>
-
-    <!-- Option B: a YouTube video instead. Delete the <video> line above and use this.
-         Replace VIDEO_ID with the code after "v=" in your YouTube link.
-    <iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1&mute=1&loop=1&playlist=VIDEO_ID"
-            title="My game development showreel" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-    -->
-  </div>
 
   <!-- ===================== ABOUT ===================== -->
   <section id="about" class="about">
@@ -154,5 +148,22 @@
   <footer>© 2026 Michael Bulger</footer>
 
 </main>
+<script>
+  // Try to play with sound. Browsers block sound until the visitor interacts with the page,
+  // so if that's refused, play muted and turn the sound on at the first click or keypress.
+  const reel = document.getElementById('reel');
+  const soundBtn = document.getElementById('soundBtn');
+  function unmute() {
+    reel.muted = false; reel.play();
+    soundBtn.hidden = true;
+    removeEventListener('pointerdown', unmute); removeEventListener('keydown', unmute);
+  }
+  reel.muted = false;
+  reel.play().catch(() => {
+    reel.muted = true; reel.play();
+    soundBtn.hidden = false;
+    addEventListener('pointerdown', unmute); addEventListener('keydown', unmute);
+  });
+</script>
 </body>
 </html>
