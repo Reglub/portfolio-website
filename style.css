@@ -171,7 +171,7 @@ footer { color: var(--muted); font-size: .85rem; }
 /* ===== Big homepage video ===== */
 .showreel.hero {
   /* as big as fits on screen while staying 16:9, so nothing gets cropped */
-  width: min(1280px, calc(100vw - 32px), calc((100vh - 96px) * 16 / 9)); /* never bigger than the video's real size */
+  width: min(1280px, calc(100vw - 110px), calc((100vh - 96px) * 16 / 9)); /* never bigger than the video's real size */
   max-height: none; margin: 16px auto 24px; background: #000;
 }
 .showreel.hero video { object-fit: contain; }
@@ -191,4 +191,54 @@ footer { color: var(--muted); font-size: .85rem; }
   .about { grid-template-columns: 1fr; }
   .portrait { width: 160px; }
   .showreel { margin-bottom: 48px; }
+}
+
+/* ===== Space background (drawn by space.js) ===== */
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(91, 70, 160, .22), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 85% 70%, rgba(40, 120, 160, .18), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+#space { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+/* everything on the page sits above the space canvas */
+body > :not(#space):not(.route):not(script) { position: relative; z-index: 1; }
+.over-rock, .over-rock * { cursor: grab !important; }
+.dragging-rock, .dragging-rock * { cursor: grabbing !important; user-select: none; }
+
+/* ===== Ship route on the right edge ===== */
+.route {
+  position: fixed; z-index: 5; right: 22px; top: 12vh; bottom: 12vh; width: 22px;
+}
+.route-line { position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: rgba(169,180,204,.18); border-radius: 2px; }
+.route-done { width: 100%; background: linear-gradient(var(--sky), var(--coin)); border-radius: 2px; }
+.stop { position: absolute; left: 0; transform: translateY(-50%); display: flex; align-items: center; text-decoration: none; }
+.stop .planet { width: 22px; height: 22px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--bg); transition: transform .2s; }
+.stop.pad .planet { background: radial-gradient(circle at 35% 35%, #c9d3e6, #56627e); border-radius: 4px; transform: scale(.7); }
+.stop.home .planet { background: radial-gradient(circle at 35% 35%, #8fe3a0, #2f7d6a 60%, #1d4a5c); }
+.stop.belt .planet { background: radial-gradient(circle at 35% 35%, #ffd98a, #c27c3a 60%, #6b3d22); box-shadow: 0 0 0 2px var(--bg), 0 0 0 5px rgba(255,200,87,.35); }
+.stop.station .planet { background: radial-gradient(circle at 35% 35%, #e8ecf5, #8a95ad); border-radius: 30%; transform: rotate(45deg) scale(.8); }
+.stop .label {
+  position: absolute; right: 32px; white-space: nowrap; padding: 3px 10px; border-radius: 6px;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text); font-size: .85rem; font-weight: 700;
+  opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.stop:hover .label, .stop:focus-visible .label, .stop.here .label { opacity: 1; transform: none; }
+.stop:hover .planet { transform: scale(1.2); }
+.ship { position: absolute; left: 0; width: 22px; transform: translateY(-50%); transition: transform .3s; pointer-events: none; filter: drop-shadow(0 0 6px rgba(255,200,87,.5)); }
+.ship.up { transform: translateY(-50%) rotate(180deg); }
+.ship .flame { opacity: var(--thrust, 0); transform-origin: 12px 4px; transform: scaleY(calc(.4 + var(--thrust, 0))); }
+@media (max-width: 700px) {
+  .route { right: 6px; width: 16px; }
+  .stop .planet { width: 14px; height: 14px; }
+  .route-line { left: 7px; }
+  .ship svg { width: 16px; height: 29px; }
+  .ship { width: 16px; }
+  .stop .label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ship, .stop .label { transition: none; } }
+@media (max-width: 700px) {
+  main { padding-right: 36px; }
+  .showreel.hero { width: calc(100vw - 52px); margin-left: 16px; }
 }
